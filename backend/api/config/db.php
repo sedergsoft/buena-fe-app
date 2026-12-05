@@ -2,17 +2,23 @@
 
 declare(strict_types=1);
 
+$env = static function (string $name, string $default): string {
+    $value = $_ENV[$name] ?? $_SERVER[$name] ?? getenv($name);
+
+    return ($value === false || $value === null || $value === '') ? $default : (string) $value;
+};
+
 return [
-    'class' => yii\db\Connection::class,
+    'class' => yii\\db\\Connection::class,
     'dsn' => sprintf(
         'mysql:host=%s;port=%s;dbname=%s',
-        getenv('DB_HOST') ?: '127.0.0.1',
-        getenv('DB_PORT') ?: '3306',
-        getenv('DB_NAME') ?: 'buena_fe'
+        $env('DB_HOST', '127.0.0.1'),
+        $env('DB_PORT', '3306'),
+        $env('DB_NAME', 'buena_fe')
     ),
-    'username' => getenv('DB_USER') ?: 'buena_fe',
-    'password' => getenv('DB_PASSWORD') ?: '',
-    'charset' => getenv('DB_CHARSET') ?: 'utf8mb4',
+    'username' => $env('DB_USER', 'buena_fe'),
+    'password' => $env('DB_PASSWORD', ''),
+    'charset' => $env('DB_CHARSET', 'utf8mb4'),
     'attributes' => [
         PDO::ATTR_EMULATE_PREPARES => false,
         PDO::ATTR_STRINGIFY_FETCHES => false,
