@@ -51,7 +51,7 @@ abstract class PublishedContentController extends ActiveController
         ]);
     }
 
-    protected function findModel($id)
+    public function findModel($id)
     {
         $modelClass = $this->modelClass;
         $model = $modelClass::find()
