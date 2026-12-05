@@ -20,7 +20,7 @@ abstract class PublishedContentController extends ActiveController
     public function actions(): array
     {
         $actions = parent::actions();
-        unset($actions['create'], $actions['update'], $actions['delete'], $actions['options']);
+        unset($actions['create'], $actions['update'], $actions['delete']);
 
         return $actions;
     }
