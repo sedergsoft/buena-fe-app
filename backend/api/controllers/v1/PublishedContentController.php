@@ -27,7 +27,7 @@ abstract class PublishedContentController extends ActiveController
 
     public function prepareDataProvider(): ActiveDataProvider
     {
-        $query = $this->modelClass::find()->where(['status' => 'published']);
+        $query = ($this->modelClass)::find()->where(['status' => 'published']);
 
         $search = trim((string) \Yii::$app->request->get('q', ''));
         if ($search !== '' && $this->searchableFields !== []) {
