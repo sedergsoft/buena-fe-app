@@ -1,0 +1,23 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Dotenv\Dotenv;
+use yii\console\Application;
+
+$root = __DIR__;
+require $root . '/vendor/autoload.php';
+
+if (is_file($root . '/.env')) {
+    Dotenv::createImmutable($root)->safeLoad();
+}
+
+defined('YII_DEBUG') or define('YII_DEBUG', filter_var(getenv('APP_DEBUG') ?: 'false', FILTER_VALIDATE_BOOLEAN));
+defined('YII_ENV') or define('YII_ENV', getenv('APP_ENV') ?: 'prod');
+
+require $root . '/vendor/yiisoft/yii2/Yii.php';
+
+$config = require $root . '/console/config/main.php';
+$exitCode = (new Application($config))->run();
+exit($exitCode);
